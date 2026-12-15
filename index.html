@@ -200,7 +200,8 @@
                 <option value="胸部">胸部</option>
                 <option value="背部">背部</option>
                 <option value="腿部">腿部</option>
-                <option value="臀部">臀部</option>
+                <option value="肩部">肩部</option>
+                <option value="手臂">手臂</option>
                 <option value="核心">核心</option>
                 <option value="全身">全身</option>
               </select>
@@ -213,7 +214,7 @@
             <div class="grid grid-cols-3 gap-2">
               <button type="button" onclick="selectWeightType('總重')" data-wt="總重" class="wt-pill py-1.5 px-2 rounded-xl text-xs font-semibold border transition">總重</button>
               <button type="button" onclick="selectWeightType('單邊掛片')" data-wt="單邊掛片" class="wt-pill py-1.5 px-2 rounded-xl text-xs font-semibold border transition">單邊掛片(×2計量)</button>
-              <button type="button" onclick="selectWeightType('徒手')" data-wt="徒手" class="wt-pill py-1.5 px-2 rounded-xl text-xs font-semibold border transition">徒手</button>
+              <button type="button" onclick="selectWeightType('徒手/空槓')" data-wt="徒手/空槓" class="wt-pill py-1.5 px-2 rounded-xl text-xs font-semibold border transition">徒手/空槓</button>
             </div>
           </div>
 
@@ -281,11 +282,12 @@
           <!-- Feel / RPE Chips -->
           <div>
             <label class="block text-xs font-semibold text-slate-500 mb-1.5">體感回饋</label>
-            <div class="grid grid-cols-4 gap-1.5">
-              <button type="button" onclick="selectFeeling('str', '有餘力')" data-feel="有餘力" class="str-feel-pill py-1.5 px-1 rounded-xl text-xs font-semibold border transition">有餘力</button>
-              <button type="button" onclick="selectFeeling('str', '微喘剛好')" data-feel="微喘剛好" class="str-feel-pill py-1.5 px-1 rounded-xl text-xs font-semibold border transition">微喘剛好</button>
-              <button type="button" onclick="selectFeeling('str', '接近力竭')" data-feel="接近力竭" class="str-feel-pill py-1.5 px-1 rounded-xl text-xs font-semibold border transition">接近力竭</button>
-              <button type="button" onclick="selectFeeling('str', '關節微緊')" data-feel="關節微緊" class="str-feel-pill py-1.5 px-1 rounded-xl text-xs font-semibold border transition">關節微緊</button>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="selectFeeling('str', '有餘力')" data-feel="有餘力" class="str-feel-pill flex-1 min-w-[70px] py-1.5 px-2 rounded-xl text-xs font-semibold border transition">有餘力</button>
+              <button type="button" onclick="selectFeeling('str', '微喘剛好')" data-feel="微喘剛好" class="str-feel-pill flex-1 min-w-[70px] py-1.5 px-2 rounded-xl text-xs font-semibold border transition">微喘剛好</button>
+              <button type="button" onclick="selectFeeling('str', '接近力竭')" data-feel="接近力竭" class="str-feel-pill flex-1 min-w-[70px] py-1.5 px-2 rounded-xl text-xs font-semibold border transition">接近力竭</button>
+              <button type="button" onclick="selectFeeling('str', '力竭')" data-feel="力竭" class="str-feel-pill flex-1 min-w-[60px] py-1.5 px-2 rounded-xl text-xs font-semibold border transition">力竭</button>
+              <button type="button" onclick="selectFeeling('str', '關節微緊')" data-feel="關節微緊" class="str-feel-pill flex-1 min-w-[70px] py-1.5 px-2 rounded-xl text-xs font-semibold border transition">關節微緊</button>
             </div>
           </div>
 
@@ -306,8 +308,8 @@
             <div class="grid grid-cols-2 gap-1.5">
               <button type="button" onclick="applyCardioPreset('滑步機間歇', 30, '阻力12(3分)/阻力8(2分)', 6)" class="py-2 px-2.5 rounded-xl bg-slate-50 hover:bg-orange-50 border border-slate-200 hover:border-orange-300 text-xs font-semibold text-slate-700 text-left transition">滑步機間歇</button>
               <button type="button" onclick="applyCardioPreset('滑步機定速', 20, '阻力8 穩定心率', 1)" class="py-2 px-2.5 rounded-xl bg-slate-50 hover:bg-orange-50 border border-slate-200 hover:border-orange-300 text-xs font-semibold text-slate-700 text-left transition">滑步機定速</button>
-              <button type="button" onclick="applyCardioPreset('站立式燃脂影片', 15, '不跳躍前14個動作', 1)" class="py-2 px-2.5 rounded-xl bg-slate-50 hover:bg-orange-50 border border-slate-200 hover:border-orange-300 text-xs font-semibold text-slate-700 text-left transition">站立式燃脂影片</button>
-              <button type="button" onclick="applyCardioPreset('甩壺鈴', 10, '12kg 40秒做/20秒休', 4)" class="py-2 px-2.5 rounded-xl bg-slate-50 hover:bg-orange-50 border border-slate-200 hover:border-orange-300 text-xs font-semibold text-slate-700 text-left transition">甩壺鈴</button>
+              <button type="button" onclick="applyCardioPreset('辦公室徒手燃脂14動作', 15, '站立不跳躍前14個動作', 1)" class="py-2 px-2.5 rounded-xl bg-slate-50 hover:bg-orange-50 border border-slate-200 hover:border-orange-300 text-xs font-semibold text-slate-700 text-left transition">辦公室徒手燃脂14動作</button>
+              <button type="button" onclick="applyCardioPreset('壺鈴擺盪', 10, '12kg 40秒做/20秒休', 4)" class="py-2 px-2.5 rounded-xl bg-slate-50 hover:bg-orange-50 border border-slate-200 hover:border-orange-300 text-xs font-semibold text-slate-700 text-left transition">壺鈴擺盪</button>
             </div>
           </div>
 
@@ -335,11 +337,12 @@
 
           <div>
             <label class="block text-xs font-semibold text-slate-500 mb-1.5">體感回饋</label>
-            <div class="grid grid-cols-4 gap-1.5">
-              <button type="button" onclick="selectFeeling('car', '有餘力')" data-feel="有餘力" class="car-feel-pill py-1.5 px-1 rounded-xl text-xs font-semibold border transition">有餘力</button>
-              <button type="button" onclick="selectFeeling('car', '微喘剛好')" data-feel="微喘剛好" class="car-feel-pill py-1.5 px-1 rounded-xl text-xs font-semibold border transition">微喘剛好</button>
-              <button type="button" onclick="selectFeeling('car', '接近力竭')" data-feel="接近力竭" class="car-feel-pill py-1.5 px-1 rounded-xl text-xs font-semibold border transition">接近力竭</button>
-              <button type="button" onclick="selectFeeling('car', '關節微緊')" data-feel="關節微緊" class="car-feel-pill py-1.5 px-1 rounded-xl text-xs font-semibold border transition">關節微緊</button>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="selectFeeling('car', '有餘力')" data-feel="有餘力" class="car-feel-pill flex-1 min-w-[70px] py-1.5 px-2 rounded-xl text-xs font-semibold border transition">有餘力</button>
+              <button type="button" onclick="selectFeeling('car', '微喘剛好')" data-feel="微喘剛好" class="car-feel-pill flex-1 min-w-[70px] py-1.5 px-2 rounded-xl text-xs font-semibold border transition">微喘剛好</button>
+              <button type="button" onclick="selectFeeling('car', '接近力竭')" data-feel="接近力竭" class="car-feel-pill flex-1 min-w-[70px] py-1.5 px-2 rounded-xl text-xs font-semibold border transition">接近力竭</button>
+              <button type="button" onclick="selectFeeling('car', '力竭')" data-feel="力竭" class="car-feel-pill flex-1 min-w-[60px] py-1.5 px-2 rounded-xl text-xs font-semibold border transition">力竭</button>
+              <button type="button" onclick="selectFeeling('car', '關節微緊')" data-feel="關節微緊" class="car-feel-pill flex-1 min-w-[70px] py-1.5 px-2 rounded-xl text-xs font-semibold border transition">關節微緊</button>
             </div>
           </div>
 
@@ -463,7 +466,8 @@
             <option value="胸部">胸部</option>
             <option value="背部">背部</option>
             <option value="腿部">腿部</option>
-            <option value="臀部">臀部</option>
+            <option value="肩部">肩部</option>
+            <option value="手臂">手臂</option>
             <option value="核心">核心</option>
             <option value="全身">全身</option>
             <option value="有氧">有氧・計時</option>
@@ -582,7 +586,7 @@
               <select id="inbody-condition" class="w-full text-xs font-semibold bg-white border border-slate-200 rounded-lg px-2.5 py-1.5">
                 <option value="訓練前空腹">訓練前空腹</option>
                 <option value="訓練後">訓練後（易失真）</option>
-                <option value="其他">其他</option>
+                <option value="一般量測">一般量測</option>
               </select>
             </div>
           </div>
@@ -645,7 +649,8 @@
               <option value="胸部">胸部</option>
               <option value="背部">背部</option>
               <option value="腿部">腿部</option>
-              <option value="臀部">臀部</option>
+              <option value="肩部">肩部</option>
+              <option value="手臂">手臂</option>
               <option value="核心">核心</option>
               <option value="全身">全身</option>
             </select>
@@ -660,10 +665,10 @@
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-500 mb-1">預設重量模式</label>
-            <select id="new-ex-wtype" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2">
+            <select id="new-ex-wtype" onchange="if(this.value==='徒手/空槓') document.getElementById('new-ex-weight').value=0;" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2">
               <option value="總重">總重</option>
               <option value="單邊掛片">單邊掛片(×2計量)</option>
-              <option value="徒手">徒手</option>
+              <option value="徒手/空槓">徒手/空槓</option>
             </select>
           </div>
           <div>
@@ -675,6 +680,10 @@
             <input type="number" min="1" id="new-ex-reps" value="10" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2" />
           </div>
           <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">預設組數</label>
+            <input type="number" min="1" id="new-ex-sets" value="3" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2" />
+          </div>
+          <div class="col-span-2">
             <label class="block text-xs font-semibold text-slate-500 mb-1">雙重漸進目標上限(次)</label>
             <input type="number" min="1" id="new-ex-maxreps" value="12" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2" />
           </div>
@@ -703,7 +712,8 @@
             <option value="胸部">胸部</option>
             <option value="背部">背部</option>
             <option value="腿部">腿部</option>
-            <option value="臀部">臀部</option>
+            <option value="肩部">肩部</option>
+            <option value="手臂">手臂</option>
             <option value="核心">核心</option>
             <option value="全身">全身</option>
           </select>
@@ -738,6 +748,119 @@
     </div>
   </nav>
 
+  <!-- Edit Existing Workout / Cardio Log Modal -->
+  <div id="edit-log-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl border border-slate-200 space-y-3 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold text-slate-900">編輯訓練紀錄</h3>
+        <button type="button" onclick="closeEditLogModal()" class="text-slate-400 hover:text-slate-700 text-lg font-bold leading-none">×</button>
+      </div>
+      <input type="hidden" id="edit-log-id" />
+      <input type="hidden" id="edit-log-type" />
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 mb-1">日期</label>
+          <input type="date" id="edit-log-date" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 mb-1">場地</label>
+          <select id="edit-log-venue" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2">
+            <option value="校內健身房">校內健身房</option>
+            <option value="外面健身房">外面健身房</option>
+            <option value="辦公室・居家">辦公室・居家</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 mb-1">訓練類型</label>
+          <select id="edit-log-session" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2">
+            <option value="自主重訓">自主重訓</option>
+            <option value="獨立有氧">獨立有氧</option>
+            <option value="教練課">教練課</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 mb-1">體感回饋</label>
+          <select id="edit-log-feeling" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2">
+            <option value="有餘力">有餘力</option>
+            <option value="微喘剛好">微喘剛好</option>
+            <option value="接近力竭">接近力竭</option>
+            <option value="力竭">力竭</option>
+            <option value="關節微緊">關節微緊</option>
+          </select>
+        </div>
+        <div class="col-span-2">
+          <label class="block text-xs font-semibold text-slate-500 mb-1">動作 / 項目名稱</label>
+          <input type="text" id="edit-log-name" class="w-full text-sm font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2" />
+        </div>
+      </div>
+
+      <!-- Strength Specific Fields -->
+      <div id="edit-log-strength-fields" class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 mb-1">肌群分類</label>
+          <select id="edit-log-muscle" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2">
+            <option value="胸部">胸部</option>
+            <option value="背部">背部</option>
+            <option value="腿部">腿部</option>
+            <option value="肩部">肩部</option>
+            <option value="手臂">手臂</option>
+            <option value="核心">核心</option>
+            <option value="全身">全身</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 mb-1">重量模式</label>
+          <select id="edit-log-wtype" onchange="if(this.value==='徒手/空槓') document.getElementById('edit-log-weight').value=0;" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2">
+            <option value="總重">總重</option>
+            <option value="單邊掛片">單邊掛片(×2計量)</option>
+            <option value="徒手/空槓">徒手/空槓</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 mb-1">重量 (kg)</label>
+          <input type="number" step="0.5" min="0" id="edit-log-weight" class="w-full text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">次數</label>
+            <input type="number" min="1" id="edit-log-reps" class="w-full text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-2 py-2" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">組數</label>
+            <input type="number" min="1" id="edit-log-sets" class="w-full text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-2 py-2" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Cardio Specific Fields -->
+      <div id="edit-log-cardio-fields" class="hidden grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 mb-1">時長 (分鐘)</label>
+          <input type="number" min="1" id="edit-log-duration" class="w-full text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 mb-1">輪數</label>
+          <input type="number" min="1" id="edit-log-rounds" class="w-full text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2" />
+        </div>
+        <div class="col-span-2">
+          <label class="block text-xs font-semibold text-slate-500 mb-1">強度 / 阻力</label>
+          <input type="text" id="edit-log-intensity" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-500 mb-1">備註</label>
+        <textarea id="edit-log-note" rows="2" maxlength="200" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"></textarea>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 pt-2">
+        <button type="button" onclick="closeEditLogModal()" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">取消</button>
+        <button type="button" onclick="saveEditedLog()" class="py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold">儲存修改</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Edit Exercise Modal -->
   <div id="edit-ex-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl border border-slate-200 space-y-3 max-h-[90vh] overflow-y-auto">
@@ -757,7 +880,8 @@
             <option value="胸部">胸部</option>
             <option value="背部">背部</option>
             <option value="腿部">腿部</option>
-            <option value="臀部">臀部</option>
+            <option value="肩部">肩部</option>
+            <option value="手臂">手臂</option>
             <option value="核心">核心</option>
             <option value="全身">全身</option>
           </select>
@@ -772,10 +896,10 @@
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-500 mb-1">預設重量模式</label>
-          <select id="edit-ex-wtype" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2">
+          <select id="edit-ex-wtype" onchange="if(this.value==='徒手/空槓') document.getElementById('edit-ex-weight').value=0;" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2">
             <option value="總重">總重</option>
             <option value="單邊掛片">單邊掛片(×2計量)</option>
-            <option value="徒手">徒手</option>
+            <option value="徒手/空槓">徒手/空槓</option>
           </select>
         </div>
         <div>
@@ -787,6 +911,10 @@
           <input type="number" min="1" id="edit-ex-reps" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2" />
         </div>
         <div>
+          <label class="block text-xs font-semibold text-slate-500 mb-1">預設組數</label>
+          <input type="number" min="1" id="edit-ex-sets" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2" />
+        </div>
+        <div class="col-span-2">
           <label class="block text-xs font-semibold text-slate-500 mb-1">目標上限(次)</label>
           <input type="number" min="1" id="edit-ex-maxreps" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2" />
         </div>
@@ -851,28 +979,35 @@
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
 
-    // ==================== CLEAN DEFAULT EXERCISES (NO PERSONAL LOGS) ====================
+    // ==================== CONSTANTS & DEFAULT EXERCISES ====================
     const LOCAL_STORAGE_KEY = 'fitlog_cloud_data_v1';
+    const MUSCLE_GROUPS = ['胸部', '背部', '腿部', '肩部', '手臂', '核心', '全身'];
 
+    // Privacy-clean default exercise library (no personal logs or InBody data)
     const DEFAULT_EXERCISES = [
-      { id: 'ex-1', name: '坐姿胸推機', muscle: '胸部', venue: '校內健身房', weightType: '總重', defaultWeight: 20, defaultReps: 10, targetMaxReps: 12, setupNotes: '握把對齊胸線中下緣、肩胛收緊不聳肩' },
-      { id: 'ex-2', name: '蝴蝶機夾胸', muscle: '胸部', venue: '校內健身房', weightType: '總重', defaultWeight: 15, defaultReps: 12, targetMaxReps: 15, setupNotes: '椅高讓手肘略低於肩、手肘微彎夾胸停頓1秒' },
-      { id: 'ex-3', name: '坐姿水平拉', muscle: '背部', venue: '校內健身房', weightType: '總重', defaultWeight: 25, defaultReps: 10, targetMaxReps: 12, setupNotes: '胸貼靠墊不借力後仰、手肘往後拉向腰側夾背' },
-      { id: 'ex-4', name: '滑輪下拉機', muscle: '背部', venue: '校內健身房', weightType: '總重', defaultWeight: 25, defaultReps: 10, targetMaxReps: 12, setupNotes: '大腿卡緊固定墊、挺胸微後傾、下拉至上胸位置' },
-      { id: 'ex-5', name: '啞鈴上斜臥推', muscle: '胸部', venue: '校內健身房', weightType: '單邊掛片', defaultWeight: 8, defaultReps: 10, targetMaxReps: 12, setupNotes: '臥推椅調約30度、手肘與軀幹呈45度、不聳肩' },
-      { id: 'ex-6', name: '腿推機', muscle: '腿部', venue: '校內健身房', weightType: '總重', defaultWeight: 40, defaultReps: 12, targetMaxReps: 12, setupNotes: '雙腳與肩同寬、膝蓋不鎖死、下放時下背與骨盆貼緊椅墊' },
-      { id: 'ex-7', name: '史密斯機深蹲', muscle: '腿部', venue: '校內健身房', weightType: '單邊掛片', defaultWeight: 5, defaultReps: 10, targetMaxReps: 12, setupNotes: '腳稍往前站半步、核心收緊、下蹲膝蓋對腳尖、腳跟不離地' },
-      { id: 'ex-8', name: '啞鈴直腿硬拉', muscle: '臀部', venue: '校內健身房', weightType: '單邊掛片', defaultWeight: 8, defaultReps: 12, targetMaxReps: 12, setupNotes: '膝蓋微彎固定角度、髖部向後推、保持背部打直感受大腿後側伸展' },
-      { id: 'ex-9', name: '啞鈴弓箭步', muscle: '腿部', venue: '校內健身房', weightType: '單邊掛片', defaultWeight: 6, defaultReps: 10, targetMaxReps: 12, setupNotes: '軀幹微前傾穩定骨盆、前腳腳跟踩穩發力站起' },
-      { id: 'ex-10', name: '滑輪機臉拉', muscle: '背部', venue: '校內健身房', weightType: '總重', defaultWeight: 10, defaultReps: 15, targetMaxReps: 15, setupNotes: '繩索高度約胸至眼部、往額頭兩側拉開同時外旋雙手' },
-      { id: 'ex-11', name: '彈力帶貼牆熱身', muscle: '背部', venue: '外面健身房', weightType: '徒手', defaultWeight: 0, defaultReps: 6, targetMaxReps: 6, setupNotes: '雙腳與骨盆同寬距牆半個腳掌、收腹、手腕手肘貼牆略低於肩、拳頭外旋與手肘呈直線，單手交替貼牆上推6下再下，反覆6回' },
-      { id: 'ex-12', name: '外掛式單臂下拉', muscle: '背部', venue: '外面健身房', weightType: '單邊掛片', defaultWeight: 10, defaultReps: 10, targetMaxReps: 12, setupNotes: '調椅高讓大腿抵住、胸骨柄對靠墊正中、另一手拉中間固定、小拇指對準電鍍區、吐氣下拉往腰間收緊肩胛停1秒、回放7-8成' },
-      { id: 'ex-13', name: '45度哈克蹲', muscle: '腿部', venue: '外面健身房', weightType: '單邊掛片', defaultWeight: 10, defaultReps: 10, targetMaxReps: 12, setupNotes: '上半身全貼緊、腳踩過字、腳跟與肩同寬腳尖微外八、膝不鎖死對腳尖延伸、腳跟不離地、下吸上吐' },
-      { id: 'ex-14', name: '機械臀推', muscle: '臀部', venue: '外面健身房', weightType: '單邊掛片', defaultWeight: 10, defaultReps: 10, targetMaxReps: 12, setupNotes: '格子調3或4、左腳踩第二F右腳踩C微外八、膝蓋對腳尖、屁股貼滿靠墊、吐氣往上推、注意核心收穩避免折腰' },
-      { id: 'ex-15', name: '機械坐姿外展', muscle: '臀部', venue: '外面健身房', weightType: '總重', defaultWeight: 20, defaultReps: 10, targetMaxReps: 12, setupNotes: '上半身不駝背、前傾約45度或靠滿、大腿外側貼緊施力墊、吐氣外開至最外處停1秒' },
-      { id: 'ex-16', name: '機械坐姿內收', muscle: '腿部', venue: '外面健身房', weightType: '總重', defaultWeight: 20, defaultReps: 12, targetMaxReps: 12, setupNotes: '不駝背、前傾45度或坐直不靠、下方角度調至第4格、腳尖微內八、吐氣內收至最內側停1秒' },
-      { id: 'ex-17', name: '外掛式上胸推', muscle: '胸部', venue: '外面健身房', weightType: '單邊掛片', defaultWeight: 5, defaultReps: 10, targetMaxReps: 12, setupNotes: '椅高讓握把對上胸、肩胛下沉貼緊椅背、推起時手肘不鎖死' },
-      { id: 'ex-18', name: '甩壺鈴', muscle: '全身', venue: '外面健身房', weightType: '總重', defaultWeight: 12, defaultReps: 15, targetMaxReps: 20, setupNotes: '髖鉸鏈發力而非深蹲、夾臀將壺鈴送出、核心收緊不仰腰' }
+      // 校內健身房
+      { id: 'ex-1', name: '史密斯臥推', muscle: '胸部', venue: '校內健身房', weightType: '徒手/空槓', defaultWeight: 0, defaultReps: 10, defaultSets: 4, targetMaxReps: 12, setupNotes: '空槓未加重，兩側安全限位器卡在胸口略下方，穩做 4 組 12 下再加片' },
+      { id: 'ex-2', name: '坐姿胸推機', muscle: '胸部', venue: '校內健身房', weightType: '總重', defaultWeight: 20, defaultReps: 10, defaultSets: 4, targetMaxReps: 12, setupNotes: '握把對齊胸線中下緣、肩胛收緊不聳肩' },
+      { id: 'ex-3', name: '蝴蝶機夾胸', muscle: '胸部', venue: '校內健身房', weightType: '總重', defaultWeight: 15, defaultReps: 12, defaultSets: 3, targetMaxReps: 15, setupNotes: '椅高讓手肘略低於肩、手肘微彎夾胸停頓1秒' },
+      { id: 'ex-4', name: '羅馬椅背伸展', muscle: '背部', venue: '校內健身房', weightType: '徒手/空槓', defaultWeight: 0, defaultReps: 12, defaultSets: 4, targetMaxReps: 12, setupNotes: '骨盆靠墊調整至大腿上緣、核心收緊不仰腰過度，每下完整控制' },
+      { id: 'ex-5', name: '滑輪下拉', muscle: '背部', venue: '校內健身房', weightType: '總重', defaultWeight: 36, defaultReps: 12, defaultSets: 4, targetMaxReps: 12, setupNotes: '大腿卡緊固定墊、挺胸微後傾、下拉至上胸位置停頓1秒' },
+      { id: 'ex-6', name: '坐姿水平拉', muscle: '背部', venue: '校內健身房', weightType: '總重', defaultWeight: 25, defaultReps: 10, defaultSets: 4, targetMaxReps: 12, setupNotes: '胸貼靠墊不借力後仰、手肘往後拉向腰側夾背' },
+      { id: 'ex-7', name: '啞鈴二頭彎舉', muscle: '手臂', venue: '校內健身房', weightType: '單邊掛片', defaultWeight: 5, defaultReps: 10, defaultSets: 4, targetMaxReps: 12, setupNotes: '手肘固定在身體兩側不前後晃動、上舉吐氣頂峰收縮' },
+      { id: 'ex-8', name: 'cable 繩索三頭', muscle: '手臂', venue: '校內健身房', weightType: '總重', defaultWeight: 18, defaultReps: 10, defaultSets: 3, targetMaxReps: 12, setupNotes: '大臂夾緊身體兩側固定不動、下壓至底部微微外開繩索' },
+      { id: 'ex-9', name: '腿推機', muscle: '腿部', venue: '校內健身房', weightType: '總重', defaultWeight: 40, defaultReps: 12, defaultSets: 4, targetMaxReps: 12, setupNotes: '雙腳與肩同寬、膝蓋不鎖死、下放時下背與骨盆貼緊椅墊' },
+      { id: 'ex-10', name: '啞鈴直腿硬拉', muscle: '腿部', venue: '校內健身房', weightType: '單邊掛片', defaultWeight: 8, defaultReps: 12, defaultSets: 3, targetMaxReps: 12, setupNotes: '膝蓋微彎固定角度、髖部向後推、保持背部打直感受大腿後側伸展' },
+      { id: 'ex-11', name: '啞鈴弓箭步', muscle: '腿部', venue: '校內健身房', weightType: '單邊掛片', defaultWeight: 6, defaultReps: 10, defaultSets: 3, targetMaxReps: 12, setupNotes: '軀幹微前傾穩定骨盆、前腳腳跟踩穩發力站起' },
+      // 外面健身房（含教練課小抄）
+      { id: 'ex-12', name: '彈力帶貼牆熱身', muscle: '肩部', venue: '外面健身房', weightType: '徒手/空槓', defaultWeight: 0, defaultReps: 6, defaultSets: 1, targetMaxReps: 6, setupNotes: '雙腳與骨盆同寬距牆半個腳掌、收腹、手腕手肘貼牆略低於肩、拳頭外旋與手肘呈直線，單手交替貼牆上推6下再下，反覆6回' },
+      { id: 'ex-13', name: '外掛式單臂下拉', muscle: '背部', venue: '外面健身房', weightType: '單邊掛片', defaultWeight: 10, defaultReps: 10, defaultSets: 4, targetMaxReps: 12, setupNotes: '椅高大腿可抵、胸骨柄對靠墊正中、小拇指對電鍍區、最下停1秒回放7-8成' },
+      { id: 'ex-14', name: '45度哈克蹲', muscle: '腿部', venue: '外面健身房', weightType: '單邊掛片', defaultWeight: 10, defaultReps: 10, defaultSets: 4, targetMaxReps: 12, setupNotes: '上半身全貼緊、腳踩過字、與肩同寬微外八、膝不鎖死、腳跟不離地' },
+      { id: 'ex-15', name: '機械臀推', muscle: '腿部', venue: '外面健身房', weightType: '單邊掛片', defaultWeight: 10, defaultReps: 10, defaultSets: 4, targetMaxReps: 12, setupNotes: '格子3或4、左腳第二F右腳C微外八、屁股靠墊、頂峰控制不折腰' },
+      { id: 'ex-16', name: '機械坐姿外展', muscle: '腿部', venue: '外面健身房', weightType: '總重', defaultWeight: 20, defaultReps: 10, defaultSets: 4, targetMaxReps: 12, setupNotes: '不駝背、前傾45度或靠滿、開至最外停1秒' },
+      { id: 'ex-17', name: '機械坐姿內收', muscle: '腿部', venue: '外面健身房', weightType: '總重', defaultWeight: 20, defaultReps: 12, defaultSets: 4, targetMaxReps: 12, setupNotes: '不駝背、前傾45度或坐直不靠、角度第四格、腳尖微內八、最內停1秒' },
+      { id: 'ex-18', name: '外掛式上胸推', muscle: '胸部', venue: '外面健身房', weightType: '單邊掛片', defaultWeight: 5, defaultReps: 10, defaultSets: 4, targetMaxReps: 12, setupNotes: '椅高讓握把對上胸、肩胛下沉貼緊椅背、推起時手肘不鎖死' },
+      { id: 'ex-19', name: '壺鈴擺盪', muscle: '全身', venue: '外面健身房', weightType: '總重', defaultWeight: 12, defaultReps: 15, defaultSets: 4, targetMaxReps: 20, setupNotes: '髖鉸鏈發力而非深蹲、夾臀將壺鈴送出、核心收緊不仰腰' },
+      // 辦公室・居家
+      { id: 'ex-20', name: '辦公室徒手燃脂14動作', muscle: '全身', venue: '辦公室・居家', weightType: '徒手/空槓', defaultWeight: 0, defaultReps: 14, defaultSets: 1, targetMaxReps: 14, setupNotes: '站立不跳躍燃脂影片前14個動作，也可於有氧模式記錄時長' }
     ];
 
     // ==================== STATE ====================
@@ -924,6 +1059,16 @@
     function escapeHtml(str) {
       if (str === null || str === undefined) return '';
       return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function normalizeWeightType(wt) {
+      if (wt === '徒手' || wt === '徒手/空槓') return '徒手/空槓';
+      if (wt === '單邊掛片') return '單邊掛片';
+      return '總重';
+    }
+
+    function isBodyweightOrEmptyBar(wt) {
+      return wt === '徒手' || wt === '徒手/空槓';
     }
 
     function showToast(msg) {
@@ -1049,16 +1194,14 @@
       try {
         const snap = await getDoc(docRef);
         if (!snap.exists()) {
-          // Upload local data if user already created logs offline/in guest mode, else init cloud doc
+          // Only initialize cloud doc if it does not exist yet
+          state.updatedAt = new Date().toISOString();
+          await setDoc(docRef, state);
           if (hasUserCreatedLocalData()) {
-            state.updatedAt = new Date().toISOString();
-            await setDoc(docRef, state);
             showToast('已將本機紀錄自動上傳至雲端！');
-          } else {
-            state.updatedAt = new Date().toISOString();
-            await setDoc(docRef, state);
           }
         }
+        // If snap exists, onSnapshot will immediately load cloud data without overwriting it!
       } catch (err) {
         console.error('Initial cloud check error:', err);
         showToast('讀取雲端資料時發生錯誤，請確認 Firestore 安全規則已發布');
@@ -1150,7 +1293,6 @@
       }
     });
 
-    // Handle redirect result if fallback was used
     getRedirectResult(auth).catch((err) => {
       if (err) console.error('Redirect login error:', err);
     });
@@ -1165,7 +1307,10 @@
 
     function refreshActiveView() {
       updateHeaderStats();
-      if (activeTab === 'today') renderTodayTab();
+      if (activeTab === 'today') {
+        renderQuickExerciseList();
+        renderTodayTab();
+      }
       if (activeTab === 'history') renderHistory();
       if (activeTab === 'trends') renderTrendsTab();
       if (activeTab === 'exercises') renderExerciseLibrary();
@@ -1245,7 +1390,7 @@
     }
 
     function renderQuickMusclePills() {
-      const muscles = ['全部', '胸部', '背部', '腿部', '臀部', '核心', '全身'];
+      const muscles = ['全部', ...MUSCLE_GROUPS];
       document.getElementById('quick-ex-muscle-filter').innerHTML = muscles.map(m => {
         const active = quickExMuscleFilter === m;
         return `<button type="button" onclick="setQuickExMuscleFilter('${m}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition ${
@@ -1265,13 +1410,14 @@
       container.innerHTML = filtered.map(ex => {
         const isSel = selectedExerciseId === ex.id;
         const vShort = ex.venue === '校內健身房' ? '校內' : ex.venue === '外面健身房' ? '外面' : '居家';
+        const wLabel = isBodyweightOrEmptyBar(ex.weightType) ? '徒手/空槓' : `${ex.defaultWeight}kg`;
         return `<button type="button" onclick="selectExerciseForLog('${ex.id}')" class="p-2 rounded-xl border text-left transition ${
           isSel ? 'bg-orange-50 border-orange-400 ring-1 ring-orange-400' : 'bg-white border-slate-200 hover:border-slate-300'
         }">
           <div class="text-xs font-bold text-slate-900 truncate">${escapeHtml(ex.name)}</div>
           <div class="text-[10px] text-slate-500 mt-0.5 flex items-center justify-between">
-            <span>${vShort} · ${ex.muscle}</span>
-            <span class="font-semibold text-slate-600">${ex.defaultWeight}kg</span>
+            <span>${vShort} · ${escapeHtml(ex.muscle)}</span>
+            <span class="font-semibold text-slate-600">${wLabel}</span>
           </div>
         </button>`;
       }).join('');
@@ -1300,13 +1446,18 @@
       if (!ex) return;
       selectedExerciseId = ex.id;
       document.getElementById('str-ex-name').value = ex.name;
-      document.getElementById('str-ex-muscle').value = ex.muscle;
-      selectWeightType(ex.weightType || '總重');
-      document.getElementById('str-weight').value = ex.defaultWeight;
-      document.getElementById('str-reps').value = ex.defaultReps || 10;
-      document.getElementById('str-sets').value = 3;
+      const muscleSel = document.getElementById('str-ex-muscle');
+      muscleSel.value = MUSCLE_GROUPS.includes(ex.muscle) ? ex.muscle : '全身';
 
-      perSetData = Array.from({ length: 3 }, () => ({ weight: ex.defaultWeight, reps: ex.defaultReps || 10 }));
+      const normWt = normalizeWeightType(ex.weightType);
+      selectWeightType(normWt);
+      document.getElementById('str-weight').value = isBodyweightOrEmptyBar(normWt) ? 0 : (ex.defaultWeight ?? 0);
+      document.getElementById('str-reps').value = ex.defaultReps || 10;
+      document.getElementById('str-sets').value = ex.defaultSets || 3;
+
+      const defSets = ex.defaultSets || 3;
+      const defWeight = isBodyweightOrEmptyBar(normWt) ? 0 : (ex.defaultWeight ?? 0);
+      perSetData = Array.from({ length: defSets }, () => ({ weight: defWeight, reps: ex.defaultReps || 10 }));
       if (isPerSetMode) renderPerSetRows();
       updateVolumePreview();
       renderQuickExerciseList();
@@ -1329,7 +1480,7 @@
       const prevLogs = state.workouts.filter(w => w.name === ex.name).sort((a, b) => b.date.localeCompare(a.date));
       if (prevLogs.length > 0) {
         const last = prevLogs[0];
-        const wt = last.weightType === '徒手' ? '徒手' : `${last.weightType} ${last.weight}kg`;
+        const wt = isBodyweightOrEmptyBar(last.weightType) ? '徒手/空槓' : `${last.weightType} ${last.weight}kg`;
         document.getElementById('last-record-text').textContent = `${last.date} · ${wt} × ${last.reps}下 × ${last.sets}組`;
         lastBox.classList.remove('hidden');
         hasAny = true;
@@ -1349,19 +1500,19 @@
     }
 
     function selectWeightType(wt) {
-      selectedWeightType = wt;
+      selectedWeightType = normalizeWeightType(wt);
       document.querySelectorAll('.wt-pill').forEach(btn => {
-        const active = btn.dataset.wt === wt;
+        const active = btn.dataset.wt === selectedWeightType;
         btn.className = `wt-pill py-1.5 px-2 rounded-xl text-xs font-semibold border transition ${
           active ? 'bg-orange-50 text-orange-600 border-orange-400' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
         }`;
       });
       const hint = document.getElementById('weight-hint');
-      if (wt === '單邊掛片') {
+      if (selectedWeightType === '單邊掛片') {
         hint.textContent = '總訓練量自動以 單邊×2 計算';
-      } else if (wt === '徒手') {
+      } else if (selectedWeightType === '徒手/空槓') {
         document.getElementById('str-weight').value = 0;
-        hint.textContent = '徒手動作重量為 0';
+        hint.textContent = '徒手/空槓未加重，重量自動設為 0 kg';
       } else {
         hint.textContent = '';
       }
@@ -1383,7 +1534,7 @@
       document.getElementById('toggle-perset-btn').textContent = isPerSetMode ? '切換回快速單一輸入' : '切換逐組輸入';
 
       if (isPerSetMode) {
-        const w = parseFloat(document.getElementById('str-weight').value) || 0;
+        const w = isBodyweightOrEmptyBar(selectedWeightType) ? 0 : (parseFloat(document.getElementById('str-weight').value) || 0);
         const r = parseInt(document.getElementById('str-reps').value) || 10;
         const s = Math.max(1, parseInt(document.getElementById('str-sets').value) || 3);
         perSetData = Array.from({ length: s }, () => ({ weight: w, reps: r }));
@@ -1423,15 +1574,22 @@
       updateVolumePreview();
     }
 
+    function calcVolume(weightType, weight, reps, sets, setDetails) {
+      const mult = weightType === '單邊掛片' ? 2 : (isBodyweightOrEmptyBar(weightType) ? 0 : 1);
+      if (Array.isArray(setDetails) && setDetails.length) {
+        return Math.round(setDetails.reduce((acc, s) => acc + (s.weight * mult * s.reps), 0));
+      }
+      return Math.round(weight * mult * reps * sets);
+    }
+
     function calcCurrentVolume() {
-      const mult = selectedWeightType === '單邊掛片' ? 2 : (selectedWeightType === '徒手' ? 0 : 1);
       if (isPerSetMode) {
-        return Math.round(perSetData.reduce((acc, s) => acc + (s.weight * mult * s.reps), 0));
+        return calcVolume(selectedWeightType, 0, 0, 0, perSetData);
       }
       const w = parseFloat(document.getElementById('str-weight').value) || 0;
       const r = parseInt(document.getElementById('str-reps').value) || 0;
       const s = parseInt(document.getElementById('str-sets').value) || 0;
-      return Math.round(w * mult * r * s);
+      return calcVolume(selectedWeightType, w, r, s, null);
     }
 
     function updateVolumePreview() {
@@ -1444,7 +1602,7 @@
       else carFeeling = val;
       document.querySelectorAll(`.${prefix}-feel-pill`).forEach(btn => {
         const active = btn.dataset.feel === val;
-        btn.className = `${prefix}-feel-pill py-1.5 px-1 rounded-xl text-xs font-semibold border transition ${
+        btn.className = `${prefix}-feel-pill flex-1 min-w-[65px] py-1.5 px-2 rounded-xl text-xs font-semibold border transition ${
           active ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
         }`;
       });
@@ -1464,12 +1622,12 @@
 
       if (isPerSetMode) {
         sets = perSetData.length;
-        weight = Math.max(...perSetData.map(s => s.weight));
+        weight = isBodyweightOrEmptyBar(selectedWeightType) ? 0 : Math.max(...perSetData.map(s => s.weight));
         reps = Math.max(...perSetData.map(s => s.reps));
         totalReps = perSetData.reduce((acc, s) => acc + s.reps, 0);
-        setDetails = perSetData.map(s => ({ ...s }));
+        setDetails = perSetData.map(s => ({ weight: isBodyweightOrEmptyBar(selectedWeightType) ? 0 : s.weight, reps: s.reps }));
       } else {
-        weight = selectedWeightType === '徒手' ? 0 : (parseFloat(document.getElementById('str-weight').value) || 0);
+        weight = isBodyweightOrEmptyBar(selectedWeightType) ? 0 : (parseFloat(document.getElementById('str-weight').value) || 0);
         reps = Math.max(1, parseInt(document.getElementById('str-reps').value) || 1);
         sets = Math.max(1, parseInt(document.getElementById('str-sets').value) || 1);
         totalReps = reps * sets;
@@ -1579,10 +1737,10 @@
       const vClass = getVenueBadgeClass(item.venue);
       let detailHtml = '';
       if (item._type === 'strength') {
-        const wtStr = item.weightType === '徒手' ? '徒手' : `${item.weightType} ${item.weight}kg`;
+        const wtStr = isBodyweightOrEmptyBar(item.weightType) ? '徒手/空槓' : `${item.weightType} ${item.weight}kg`;
         if (Array.isArray(item.setDetails) && item.setDetails.length) {
           const perStr = item.setDetails.map(s => `${s.weight}kg×${s.reps}`).join(' / ');
-          detailHtml = `<p class="text-xs font-bold text-slate-800 mt-1">逐組：${perStr} <span class="text-slate-400 font-medium">(${item.volume} kg)</span></p>`;
+          detailHtml = `<p class="text-xs font-bold text-slate-800 mt-1">${isBodyweightOrEmptyBar(item.weightType) ? '徒手/空槓 ' : ''}逐組：${perStr} <span class="text-slate-400 font-medium">(${item.volume} kg)</span></p>`;
         } else {
           detailHtml = `<p class="text-xs font-bold text-slate-800 mt-1">${wtStr} × ${item.reps}下 × ${item.sets}組 <span class="text-slate-400 font-medium">(${item.volume} kg)</span></p>`;
         }
@@ -1604,10 +1762,124 @@
             ${item.note ? `<span>備註：${escapeHtml(item.note)}</span>` : ''}
           </div>
         </div>
-        <button type="button" onclick="confirmDeleteLog('${item._type}', '${item.id}')" class="text-slate-400 hover:text-red-500 p-1 transition" title="刪除">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-        </button>
+        <div class="flex items-center gap-1 shrink-0">
+          <button type="button" onclick="openEditLogModal('${item._type}', '${item.id}')" class="text-slate-400 hover:text-orange-600 p-1 transition" title="編輯">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </button>
+          <button type="button" onclick="confirmDeleteLog('${item._type}', '${item.id}')" class="text-slate-400 hover:text-red-500 p-1 transition" title="刪除">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+          </button>
+        </div>
       </div>`;
+    }
+
+    // ==================== EDIT EXISTING LOG MODAL ====================
+    function openEditLogModal(type, id) {
+      const list = type === 'strength' ? state.workouts : state.cardioLogs;
+      const item = list.find(x => x.id === id);
+      if (!item) return;
+
+      document.getElementById('edit-log-id').value = item.id;
+      document.getElementById('edit-log-type').value = type;
+      document.getElementById('edit-log-date').value = item.date;
+      document.getElementById('edit-log-venue').value = item.venue || '校內健身房';
+      document.getElementById('edit-log-session').value = item.sessionType || '自主重訓';
+      document.getElementById('edit-log-feeling').value = item.feeling || '微喘剛好';
+      document.getElementById('edit-log-name').value = item.name || '';
+      document.getElementById('edit-log-note').value = item.note || '';
+
+      const isStr = type === 'strength';
+      document.getElementById('edit-log-strength-fields').classList.toggle('hidden', !isStr);
+      document.getElementById('edit-log-cardio-fields').classList.toggle('hidden', isStr);
+
+      if (isStr) {
+        document.getElementById('edit-log-muscle').value = MUSCLE_GROUPS.includes(item.muscle) ? item.muscle : '全身';
+        const normWt = normalizeWeightType(item.weightType);
+        document.getElementById('edit-log-wtype').value = normWt;
+        document.getElementById('edit-log-weight').value = isBodyweightOrEmptyBar(normWt) ? 0 : (item.weight || 0);
+        document.getElementById('edit-log-reps').value = item.reps || 10;
+        document.getElementById('edit-log-sets').value = item.sets || 3;
+      } else {
+        document.getElementById('edit-log-duration').value = item.duration || 30;
+        document.getElementById('edit-log-rounds').value = item.rounds || 1;
+        document.getElementById('edit-log-intensity').value = item.intensity || '';
+      }
+
+      document.getElementById('edit-log-modal').classList.remove('hidden');
+    }
+
+    function closeEditLogModal() {
+      document.getElementById('edit-log-modal').classList.add('hidden');
+    }
+
+    async function saveEditedLog() {
+      const id = document.getElementById('edit-log-id').value;
+      const type = document.getElementById('edit-log-type').value;
+      const date = document.getElementById('edit-log-date').value;
+      const venue = document.getElementById('edit-log-venue').value;
+      const sessionType = document.getElementById('edit-log-session').value;
+      const feeling = document.getElementById('edit-log-feeling').value;
+      const name = document.getElementById('edit-log-name').value.trim();
+      const note = document.getElementById('edit-log-note').value.trim();
+
+      if (!name || !date) {
+        showToast('請填寫日期與動作名稱');
+        return;
+      }
+
+      if (type === 'strength') {
+        const idx = state.workouts.findIndex(w => w.id === id);
+        if (idx >= 0) {
+          const muscle = document.getElementById('edit-log-muscle').value;
+          const weightType = document.getElementById('edit-log-wtype').value;
+          const weight = isBodyweightOrEmptyBar(weightType) ? 0 : (parseFloat(document.getElementById('edit-log-weight').value) || 0);
+          const reps = Math.max(1, parseInt(document.getElementById('edit-log-reps').value) || 1);
+          const sets = Math.max(1, parseInt(document.getElementById('edit-log-sets').value) || 1);
+          const volume = calcVolume(weightType, weight, reps, sets, null);
+
+          state.workouts[idx] = {
+            ...state.workouts[idx],
+            date,
+            venue,
+            sessionType,
+            name,
+            muscle,
+            weightType,
+            weight,
+            reps,
+            sets,
+            totalReps: reps * sets,
+            setDetails: null,
+            volume,
+            feeling,
+            note
+          };
+        }
+      } else {
+        const idx = state.cardioLogs.findIndex(c => c.id === id);
+        if (idx >= 0) {
+          const duration = Math.max(1, parseInt(document.getElementById('edit-log-duration').value) || 1);
+          const rounds = Math.max(1, parseInt(document.getElementById('edit-log-rounds').value) || 1);
+          const intensity = document.getElementById('edit-log-intensity').value.trim();
+          state.cardioLogs[idx] = {
+            ...state.cardioLogs[idx],
+            date,
+            venue,
+            sessionType,
+            name,
+            duration,
+            rounds,
+            intensity,
+            feeling,
+            note
+          };
+        }
+      }
+
+      closeEditLogModal();
+      await persistState();
+      refreshActiveView();
+      showToast('已更新訓練紀錄！');
     }
 
     function confirmDeleteLog(type, id) {
@@ -1769,9 +2041,9 @@
           lines.push(`\n📅 ${date}`);
           grouped[date].forEach(l => {
             if (l._type === 'strength') {
-              const wt = l.weightType === '徒手' ? '徒手' : `${l.weightType} ${l.weight}kg`;
+              const wt = isBodyweightOrEmptyBar(l.weightType) ? '徒手/空槓' : `${l.weightType} ${l.weight}kg`;
               const detail = Array.isArray(l.setDetails) && l.setDetails.length
-                ? l.setDetails.map(s => `${s.weight}kg×${s.reps}`).join('/')
+                ? `${isBodyweightOrEmptyBar(l.weightType) ? '徒手/空槓 ' : ''}${l.setDetails.map(s => `${s.weight}kg×${s.reps}`).join('/')}`
                 : `${wt} × ${l.reps}下 × ${l.sets}組`;
               lines.push(`- [${l.venue}/${l.sessionType}] ${l.name} (${l.muscle}): ${detail} (總量 ${l.volume}kg) | 體感:${l.feeling}${l.note ? ' | 備註:' + l.note : ''}`);
             } else {
@@ -1797,7 +2069,7 @@
       const headers = ['日期', '場地', '類型', '模式', '項目名稱', '肌群', '重量模式', '重量(kg)', '次數', '組數', '總訓練量(kg)', '有氧分鐘', '強度/阻力', '輪數', '體感', '備註'];
       const rows = [
         ...state.workouts.map(w => [
-          w.date, w.venue, w.sessionType, '重訓', w.name, w.muscle, w.weightType, w.weight, w.reps, w.sets, w.volume, '', '', '', w.feeling, w.note || ''
+          w.date, w.venue, w.sessionType, '重訓', w.name, w.muscle, normalizeWeightType(w.weightType), w.weight, w.reps, w.sets, w.volume, '', '', '', w.feeling, w.note || ''
         ]),
         ...state.cardioLogs.map(c => [
           c.date, c.venue, c.sessionType, '有氧', c.name, '', '', '', '', '', '', c.duration, c.intensity || '', c.rounds || 1, c.feeling, c.note || ''
@@ -1955,7 +2227,7 @@
 
         const est1RM = Math.round((w.weight || 0) * (1 + (w.reps || 0) / 30));
         if (!prMap[w.name] || (w.weight || 0) > prMap[w.name].weight || ((w.weight || 0) === prMap[w.name].weight && (w.reps || 0) > prMap[w.name].reps)) {
-          prMap[w.name] = { name: w.name, muscle: w.muscle, weight: w.weight || 0, reps: w.reps || 0, weightType: w.weightType, date: w.date, est1RM };
+          prMap[w.name] = { name: w.name, muscle: w.muscle, weight: w.weight || 0, reps: w.reps || 0, weightType: normalizeWeightType(w.weightType), date: w.date, est1RM };
         }
       });
 
@@ -1968,7 +2240,7 @@
           const pct = Math.round((v / grandTotal) * 100);
           return `<div>
             <div class="flex justify-between text-xs font-semibold mb-1">
-              <span class="text-slate-700">${m}</span>
+              <span class="text-slate-700">${escapeHtml(m)}</span>
               <span class="text-slate-900">${pct}% · ${v.toLocaleString()} kg</span>
             </div>
             <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
@@ -1986,11 +2258,11 @@
         prEl.innerHTML = prs.map(p => `
           <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-100">
             <div>
-              <p class="text-xs font-bold text-slate-900">${escapeHtml(p.name)} <span class="text-[10px] font-medium text-slate-400">${p.muscle}</span></p>
+              <p class="text-xs font-bold text-slate-900">${escapeHtml(p.name)} <span class="text-[10px] font-medium text-slate-400">${escapeHtml(p.muscle)}</span></p>
               <p class="text-[10px] text-slate-400 mt-0.5">${p.date} · ${p.weightType}</p>
             </div>
             <div class="text-right">
-              <p class="text-xs font-extrabold text-slate-900">${p.weight} kg × ${p.reps}</p>
+              <p class="text-xs font-extrabold text-slate-900">${isBodyweightOrEmptyBar(p.weightType) ? '徒手/空槓' : p.weight + ' kg'} × ${p.reps}</p>
               <p class="text-[10px] font-bold text-orange-600">1RM ≈ ${p.est1RM} kg</p>
             </div>
           </div>
@@ -2140,14 +2412,16 @@
         showToast('請輸入動作名稱');
         return;
       }
+      const wType = document.getElementById('new-ex-wtype').value;
       state.exercises.unshift({
         id: 'ex-' + Date.now(),
         name,
         muscle: document.getElementById('new-ex-muscle').value,
         venue: document.getElementById('new-ex-venue').value,
-        weightType: document.getElementById('new-ex-wtype').value,
-        defaultWeight: parseFloat(document.getElementById('new-ex-weight').value) || 0,
+        weightType: wType,
+        defaultWeight: isBodyweightOrEmptyBar(wType) ? 0 : (parseFloat(document.getElementById('new-ex-weight').value) || 0),
         defaultReps: parseInt(document.getElementById('new-ex-reps').value) || 10,
+        defaultSets: parseInt(document.getElementById('new-ex-sets').value) || 3,
         targetMaxReps: parseInt(document.getElementById('new-ex-maxreps').value) || 12,
         setupNotes: document.getElementById('new-ex-notes').value.trim()
       });
@@ -2165,11 +2439,13 @@
       if (!ex) return;
       document.getElementById('edit-ex-id').value = ex.id;
       document.getElementById('edit-ex-name').value = ex.name;
-      document.getElementById('edit-ex-muscle').value = ex.muscle;
+      document.getElementById('edit-ex-muscle').value = MUSCLE_GROUPS.includes(ex.muscle) ? ex.muscle : '全身';
       document.getElementById('edit-ex-venue').value = ex.venue;
-      document.getElementById('edit-ex-wtype').value = ex.weightType;
-      document.getElementById('edit-ex-weight').value = ex.defaultWeight;
-      document.getElementById('edit-ex-reps').value = ex.defaultReps;
+      const normWt = normalizeWeightType(ex.weightType);
+      document.getElementById('edit-ex-wtype').value = normWt;
+      document.getElementById('edit-ex-weight').value = isBodyweightOrEmptyBar(normWt) ? 0 : (ex.defaultWeight || 0);
+      document.getElementById('edit-ex-reps').value = ex.defaultReps || 10;
+      document.getElementById('edit-ex-sets').value = ex.defaultSets || 3;
       document.getElementById('edit-ex-maxreps').value = ex.targetMaxReps || 12;
       document.getElementById('edit-ex-notes').value = ex.setupNotes || '';
       document.getElementById('edit-ex-modal').classList.remove('hidden');
@@ -2186,6 +2462,7 @@
         showToast('動作名稱不可為空');
         return;
       }
+      const wType = document.getElementById('edit-ex-wtype').value;
       const idx = state.exercises.findIndex(e => e.id === id);
       if (idx >= 0) {
         state.exercises[idx] = {
@@ -2193,9 +2470,10 @@
           name,
           muscle: document.getElementById('edit-ex-muscle').value,
           venue: document.getElementById('edit-ex-venue').value,
-          weightType: document.getElementById('edit-ex-wtype').value,
-          defaultWeight: parseFloat(document.getElementById('edit-ex-weight').value) || 0,
+          weightType: wType,
+          defaultWeight: isBodyweightOrEmptyBar(wType) ? 0 : (parseFloat(document.getElementById('edit-ex-weight').value) || 0),
           defaultReps: parseInt(document.getElementById('edit-ex-reps').value) || 10,
+          defaultSets: parseInt(document.getElementById('edit-ex-sets').value) || 3,
           targetMaxReps: parseInt(document.getElementById('edit-ex-maxreps').value) || 12,
           setupNotes: document.getElementById('edit-ex-notes').value.trim()
         };
@@ -2254,6 +2532,8 @@
 
       listEl.innerHTML = filtered.map(ex => {
         const vClass = getVenueBadgeClass(ex.venue);
+        const wtLabel = normalizeWeightType(ex.weightType);
+        const weightDesc = isBodyweightOrEmptyBar(wtLabel) ? '徒手/空槓 0kg' : `${wtLabel} ${ex.defaultWeight}kg`;
         return `<div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm space-y-2">
           <div>
             <div class="flex items-center gap-1.5 flex-wrap">
@@ -2261,7 +2541,7 @@
               <span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold border ${vClass}">${escapeHtml(ex.venue)}</span>
               <span class="text-[11px] font-semibold text-orange-600">${escapeHtml(ex.muscle)}</span>
             </div>
-            <p class="text-[11px] text-slate-500 mt-0.5">${ex.weightType} · 預設 ${ex.defaultWeight}kg × ${ex.defaultReps}次 · 漸進上限 ${ex.targetMaxReps || 12}次</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">${weightDesc} × ${ex.defaultReps}次 × ${ex.defaultSets || 3}組 · 漸進上限 ${ex.targetMaxReps || 12}次</p>
           </div>
           ${ex.setupNotes ? `<p class="text-xs text-amber-900 bg-amber-50 border border-amber-100 rounded-xl p-2.5 leading-relaxed">${escapeHtml(ex.setupNotes)}</p>` : ''}
           <div class="flex items-center gap-2 pt-1">
@@ -2296,6 +2576,9 @@
       saveStrengthLog,
       applyCardioPreset,
       saveCardioLog,
+      openEditLogModal,
+      closeEditLogModal,
+      saveEditedLog,
       confirmDeleteLog,
       setHistRange,
       renderHistory,
